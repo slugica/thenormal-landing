@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Normal — Facts about everyday life</title>
+    <meta name="description" content="Research-backed statistics about work, sleep, money, relationships, and more. You're more normal than you think.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="AppIcon.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #000000;
+            --bg-secondary: #111111;
+            --bg-card: #1a1a1a;
+            --bg-card-hover: #222222;
+            --text: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.6);
+            --text-tertiary: rgba(255, 255, 255, 0.4);
+            --border: rgba(255, 255, 255, 0.1);
+            --radius: 24px;
+            --radius-sm: 16px;
+            --radius-xs: 12px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ==================== HEADER ==================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 16px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .logo img {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+        }
+
+        .logo span {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .header-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--text);
+            color: var(--bg);
+            padding: 10px 20px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .header-cta:hover {
+            transform: scale(1.02);
+            opacity: 0.9;
+        }
+
+        .header-cta svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ==================== HERO ==================== */
+        .hero-wrapper {
+            height: 400vh;
+            position: relative;
+        }
+
+        .hero {
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px;
+            overflow: hidden;
+            z-index: 5;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 72px);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-tagline {
+            font-size: clamp(18px, 2.5vw, 22px);
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        .app-store-badge {
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        .app-store-badge:hover {
+            transform: scale(1.05);
+        }
+
+        .app-store-badge img {
+            height: 54px;
+        }
+
+        /* Hero fact cards - scattered layout with parallax (like motivation.app) */
+        .strip-wrapper {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            z-index: 1;
+            pointer-events: none;
+            overflow: visible;
+        }
+
+        .strip-wrapper.left {
+            left: 0;
+            width: 25vw;
+        }
+
+        .strip-wrapper.right {
+            right: 0;
+            width: 18vw;
+        }
+
+        .hero-image-strip {
+            display: flex;
+            flex-direction: column;
+            gap: 26vw;
+            padding-top: 52vw;
+            will-change: transform;
+            transform-style: preserve-3d;
+        }
+
+        .strip-wrapper.left .hero-image-strip {
+            align-items: flex-start;
+        }
+
+        .strip-wrapper.right .hero-image-strip {
+            align-items: flex-end;
+            padding-top: 50vw;
+        }
+
+        .hero-card {
+            width: 18vw;
+            flex-shrink: 0;
+            border-radius: 1.3vw;
+            box-shadow: 0 2vw 5vw rgba(0,0,0,0.6);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Individual card positions - exact copy from motivation.app */
+        /* LEFT STRIP */
+        .strip-wrapper.left .hero-card:nth-child(1) {
+            left: 1vw;
+        }
+        .strip-wrapper.left .hero-card:nth-child(2) {
+            left: 65vw;
+            margin-top: -45vw;
+        }
+        .strip-wrapper.left .hero-card:nth-child(3) {
+            left: 35vw;
+        }
+        .strip-wrapper.left .hero-card:nth-child(4) {
+            left: 0vw;
+            width: 25vw;
+            margin-top: -37.5vw;
+        }
+
+        /* RIGHT STRIP */
+        .strip-wrapper.right .hero-card:nth-child(1) {
+            left: -1vw;
+        }
+        .strip-wrapper.right .hero-card:nth-child(2) {
+            left: -65vw;
+            margin-top: -45vw;
+        }
+        .strip-wrapper.right .hero-card:nth-child(3) {
+            left: -5vw;
+        }
+        .strip-wrapper.right .hero-card:nth-child(4) {
+            left: -70vw;
+            margin-top: -50vw;
+        }
+
+        /* Tablet breakpoint - slightly larger cards */
+        @media (max-width: 991px) {
+            .hero-card {
+                width: 22vw;
+            }
+            .strip-wrapper.left .hero-card:nth-child(3) {
+                left: 42vw;
+            }
+            .strip-wrapper.left .hero-card:nth-child(4) {
+                width: 30vw;
+            }
+        }
+
+        /* Small tablet / large phone - push cards further down */
+        @media (max-width: 767px) {
+            .hero-image-strip {
+                padding-top: 130vw;
+            }
+            .strip-wrapper.right .hero-image-strip {
+                padding-top: 125vw;
+            }
+            .hero-card {
+                width: 28vw;
+            }
+            .strip-wrapper.left .hero-card:nth-child(4) {
+                width: 35vw;
+            }
+        }
+
+        /* Hide cards on mobile */
+        @media (max-width: 479px) {
+            .strip-wrapper {
+                display: none;
+            }
+        }
+
+        /* ==================== FEATURES ==================== */
+        .features {
+            position: relative;
+            z-index: 10;
+            background: var(--bg);
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 60px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+        }
+
+        .feature-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .feature-label span:first-child {
+            color: var(--text-tertiary);
+        }
+
+        .feature-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .feature-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .phone-mockup {
+            position: relative;
+            background: #000;
+            border-radius: 44px;
+            padding: 8px;
+            box-shadow:
+                0 0 0 1px rgba(255,255,255,0.1),
+                0 40px 80px rgba(0,0,0,0.5);
+        }
+
+        .phone-mockup::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 28px;
+            background: #000;
+            border-radius: 20px;
+            z-index: 10;
+        }
+
+        .phone-mockup img {
+            width: 260px;
+            height: auto;
+            border-radius: 36px;
+            display: block;
+        }
+
+        .feature-text h2 {
+            font-size: clamp(28px, 3vw, 36px);
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            letter-spacing: -0.01em;
+        }
+
+        .feature-text p {
+            font-size: 17px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ==================== BENEFITS ==================== */
+        .benefits {
+            position: relative;
+            z-index: 10;
+            background: var(--bg);
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 60px;
+            letter-spacing: -0.02em;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .benefit-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 40px;
+            transition: background 0.2s;
+        }
+
+        .benefit-item:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .benefit-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 24px;
+            color: var(--text);
+            opacity: 0.8;
+        }
+
+        .benefit-item h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .benefit-item p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ==================== MARQUEE ==================== */
+        .marquee {
+            position: relative;
+            z-index: 10;
+            background: var(--bg);
+            padding: 80px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .marquee-track {
+            display: flex;
+            animation: scroll 25s linear infinite;
+        }
+
+        .marquee-text {
+            font-size: clamp(48px, 10vw, 120px);
+            font-weight: 700;
+            color: var(--text);
+            opacity: 0.06;
+            padding-right: 80px;
+            letter-spacing: -0.02em;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ==================== CTA ==================== */
+        .cta {
+            position: relative;
+            z-index: 10;
+            background: var(--bg);
+            padding: 60px 20px 120px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .cta-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .cta-text h2 {
+            font-size: clamp(28px, 3vw, 36px);
+            font-weight: 600;
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+        }
+
+        .cta-text p {
+            font-size: 17px;
+            color: var(--text-secondary);
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            position: relative;
+            z-index: 10;
+            background: var(--bg);
+            border-top: 1px solid var(--border);
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo img {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+        }
+
+        .footer-logo span {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .footer-copyright {
+            font-size: 14px;
+            color: var(--text-tertiary);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--text);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        /* Hide cards on small mobile screens */
+        @media (max-width: 479px) {
+            .strip-wrapper {
+                display: none;
+            }
+        }
+
+        @media (max-width: 900px) {
+            header {
+                padding: 16px 20px;
+            }
+
+            .header-cta span {
+                display: none;
+            }
+
+            .header-cta {
+                padding: 10px 14px;
+            }
+
+            .feature-card {
+                padding: 40px 30px;
+            }
+
+            .feature-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .feature-visual {
+                order: -1;
+            }
+
+            .phone-mockup img {
+                width: 220px;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 30px;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 24px;
+                text-align: center;
+                padding: 30px 20px;
+            }
+
+            .footer-left {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <a href="/" class="logo">
+            <img src="AppIcon.png" alt="Normal icon">
+            <span>Normal</span>
+        </a>
+        <a href="https://apps.apple.com/app/normal" class="header-cta">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+            </svg>
+            <span>Download</span>
+        </a>
+    </header>
+
+    <!-- HERO CARDS (two vertical strips with parallax) -->
+    <div class="strip-wrapper left">
+        <div class="hero-image-strip">
+            <div class="hero-card"><img src="fact1.JPG" alt="40% feel burned out"></div>
+            <div class="hero-card"><img src="fact2.JPG" alt="74% procrastinate"></div>
+            <div class="hero-card"><img src="fact3.JPG" alt="96 times check phone"></div>
+            <div class="hero-card"><img src="fact4.JPG" alt="45% struggle making friends"></div>
+        </div>
+    </div>
+    <div class="strip-wrapper right">
+        <div class="hero-image-strip">
+            <div class="hero-card"><img src="fact3.JPG" alt="96 times check phone"></div>
+            <div class="hero-card"><img src="fact4.JPG" alt="45% struggle making friends"></div>
+            <div class="hero-card"><img src="fact1.JPG" alt="40% feel burned out"></div>
+            <div class="hero-card"><img src="fact2.JPG" alt="74% procrastinate"></div>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero-wrapper">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>You're more normal than you think.</h1>
+                <p class="hero-tagline">Facts about everyday life.</p>
+                <a href="https://apps.apple.com/app/normal" class="app-store-badge">
+                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- FEATURES -->
+    <section class="features">
+        <!-- Feature 01 -->
+        <article class="feature-card">
+            <div class="feature-label">
+                <span>01</span>
+                <span>Facts</span>
+            </div>
+            <div class="feature-content">
+                <div class="feature-visual">
+                    <div class="phone-mockup">
+                        <img src="MainScreen.png" alt="Normal app main screen">
+                    </div>
+                </div>
+                <div class="feature-text">
+                    <h2>Facts that hit close to home</h2>
+                    <p>Swipe through research-backed statistics about work, sleep, money, relationships, and more. Every fact has a verified source — no clickbait, just truth.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- Feature 02 -->
+        <article class="feature-card">
+            <div class="feature-label">
+                <span>02</span>
+                <span>Categories</span>
+            </div>
+            <div class="feature-content">
+                <div class="feature-visual">
+                    <div class="phone-mockup">
+                        <img src="Categories.png" alt="Category selection">
+                    </div>
+                </div>
+                <div class="feature-text">
+                    <h2>Choose topics that matter to you</h2>
+                    <p>Pick from 12 life categories — Career, Mental Health, Relationships, Sleep, Screen Time, Money, and more. Get facts personalized to what you care about.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- Feature 03 -->
+        <article class="feature-card">
+            <div class="feature-label">
+                <span>03</span>
+                <span>Themes</span>
+            </div>
+            <div class="feature-content">
+                <div class="feature-visual">
+                    <div class="phone-mockup">
+                        <img src="ProfileScreen.png" alt="Themes and widgets">
+                    </div>
+                </div>
+                <div class="feature-text">
+                    <h2>Personalize with themes, widgets, and reminders</h2>
+                    <p>Make Normal yours with 20+ visual backgrounds. Add widgets to your Home Screen and Lock Screen to see a new fact every time you glance at your phone.</p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="benefits">
+        <h2 class="section-title">Why Normal?</h2>
+
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+                </svg>
+                <h3>Stay informed</h3>
+                <p>Learn what research says about the things you experience every day — from screen habits to sleep patterns to workplace stress.</p>
+            </div>
+
+            <div class="benefit-item">
+                <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/>
+                </svg>
+                <h3>Feel less alone</h3>
+                <p>Realize that millions of people share the same struggles, habits, and feelings. You're more normal than you think.</p>
+            </div>
+
+            <div class="benefit-item">
+                <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605"/>
+                </svg>
+                <h3>Build self-awareness</h3>
+                <p>Understand your patterns and behaviors through data. Small facts can shift big perspectives.</p>
+            </div>
+
+            <div class="benefit-item">
+                <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z"/>
+                    <path d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1.001A3.75 3.75 0 0012 18z"/>
+                </svg>
+                <h3>Build a daily habit</h3>
+                <p>Start a reading streak by opening the app daily. One fact a day keeps the existential crisis away.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee">
+        <div class="marquee-track">
+            <span class="marquee-text">You're more normal than you think.</span>
+            <span class="marquee-text">You're more normal than you think.</span>
+            <span class="marquee-text">You're more normal than you think.</span>
+            <span class="marquee-text">You're more normal than you think.</span>
+            <span class="marquee-text">You're more normal than you think.</span>
+            <span class="marquee-text">You're more normal than you think.</span>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="cta-card">
+            <div class="cta-text">
+                <h2>Download Normal</h2>
+                <p>Facts and statistics about everyday life that make you feel less alone.</p>
+            </div>
+            <a href="https://apps.apple.com/app/normal" class="app-store-badge">
+                <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-left">
+            <div class="footer-logo">
+                <img src="AppIcon.png" alt="Normal icon">
+                <span>Normal</span>
+            </div>
+            <span class="footer-copyright">© 2025 Normal</span>
+        </div>
+
+        <nav class="footer-links">
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms of Use</a>
+            <a href="mailto:audiopizza@gmail.com">Contact</a>
+        </nav>
+    </footer>
+
+    <script>
+        // Parallax effect for hero card strips (like motivation.app)
+        const stripLeft = document.querySelector('.strip-wrapper.left .hero-image-strip');
+        const stripRight = document.querySelector('.strip-wrapper.right .hero-image-strip');
+        const stripWrappers = document.querySelectorAll('.strip-wrapper');
+        const heroWrapper = document.querySelector('.hero-wrapper');
+
+        // Speeds in percentage - right strip moves ~1.8x faster than left
+        const leftMaxOffset = 50;   // Maximum translateY percentage for left strip
+        const rightMaxOffset = 90;  // Maximum translateY percentage for right strip
+
+        function updateParallax() {
+            const scrollY = window.scrollY;
+            const heroHeight = heroWrapper.offsetHeight;
+            const viewportHeight = window.innerHeight;
+
+            // Calculate scroll progress (0 to 1) within hero section
+            const maxScroll = heroHeight - viewportHeight;
+            const progress = Math.min(Math.max(scrollY / maxScroll, 0), 1);
+
+            // Move strips up using percentage (like motivation.app)
+            if (stripLeft) {
+                const offsetLeft = -progress * leftMaxOffset;
+                stripLeft.style.transform = `translate3d(0, ${offsetLeft}%, 0)`;
+            }
+            if (stripRight) {
+                const offsetRight = -progress * rightMaxOffset;
+                stripRight.style.transform = `translate3d(0, ${offsetRight}%, 0)`;
+            }
+
+            // Fade out strips as we scroll past hero section
+            stripWrappers.forEach(wrapper => {
+                if (progress > 0.85) {
+                    const fadeProgress = (progress - 0.85) / 0.15;
+                    wrapper.style.opacity = 1 - fadeProgress;
+                } else {
+                    wrapper.style.opacity = 1;
+                }
+            });
+        }
+
+        // Throttle scroll events for performance
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    updateParallax();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        // Initial call
+        updateParallax();
+    </script>
+</body>
+</html>
