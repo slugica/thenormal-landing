@@ -9,7 +9,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="AppIcon.png">
@@ -22,25 +22,38 @@
         }
 
         :root {
-            --bg: #000000;
-            --bg-secondary: #111111;
-            --bg-card: #1a1a1a;
-            --bg-card-hover: #222222;
-            --text: #ffffff;
-            --text-secondary: rgba(255, 255, 255, 0.6);
-            --text-tertiary: rgba(255, 255, 255, 0.4);
-            --border: rgba(255, 255, 255, 0.1);
+            --bg: #ffffff;
+            --bg-secondary: #f5f5f5;
+            --bg-card: #f8f8f8;
+            --bg-card-hover: #f0f0f0;
+            --text: #1a1a1a;
+            --text-secondary: rgba(0, 0, 0, 0.6);
+            --text-tertiary: rgba(0, 0, 0, 0.4);
+            --border: rgba(0, 0, 0, 0.1);
             --radius: 24px;
             --radius-sm: 16px;
             --radius-xs: 12px;
         }
 
-        html {
-            scroll-behavior: smooth;
+        /* Lenis smooth scroll compatibility */
+        html.lenis, html.lenis body {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+
+        .lenis.lenis-stopped {
+            overflow: hidden;
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--bg);
             color: var(--text);
             line-height: 1.5;
@@ -54,7 +67,7 @@
             left: 0;
             right: 0;
             z-index: 100;
-            background: rgba(0, 0, 0, 0.8);
+            background: rgba(255, 255, 255, 0.8);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             padding: 16px 40px;
@@ -62,6 +75,11 @@
             align-items: center;
             justify-content: space-between;
             border-bottom: 1px solid var(--border);
+            transition: transform 0.3s ease;
+        }
+
+        header.hidden {
+            transform: translateY(-100%);
         }
 
         .logo {
@@ -94,13 +112,14 @@
             font-size: 14px;
             font-weight: 600;
             text-decoration: none;
-            transition: transform 0.2s, opacity 0.2s;
+            transition: transform 0.2s, background 0.2s;
         }
 
         .header-cta:hover {
             transform: scale(1.02);
-            opacity: 0.9;
+            background: #000000;
         }
+
 
         .header-cta svg {
             width: 16px;
@@ -134,6 +153,7 @@
         }
 
         .hero h1 {
+            font-family: 'DM Sans', sans-serif;
             font-size: clamp(40px, 8vw, 72px);
             font-weight: 700;
             line-height: 1.1;
@@ -203,7 +223,7 @@
             width: 18vw;
             flex-shrink: 0;
             border-radius: 1.3vw;
-            box-shadow: 0 2vw 5vw rgba(0,0,0,0.6);
+            box-shadow: 0 2vw 5vw rgba(0,0,0,0.15);
             overflow: hidden;
             position: relative;
         }
@@ -295,37 +315,12 @@
         }
 
         .feature-card {
-            background: var(--bg-card);
-            border-radius: var(--radius);
-            padding: 60px;
-            border: 1px solid var(--border);
-            /* Sticky card effect */
-            position: sticky;
-            top: 80px; /* Below header */
-            margin-bottom: 24px;
-            box-shadow: 0 -20px 40px rgba(0,0,0,0.5);
-            transition: transform 0.1s ease-out;
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border);
         }
 
-        /* Stacking cards - each card covers the previous with slight offset */
-        .feature-card:nth-child(1) { z-index: 1; top: 80px; }
-        .feature-card:nth-child(2) { z-index: 2; top: 100px; }
-        .feature-card:nth-child(3) { z-index: 3; top: 120px; }
-
-        .feature-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-secondary);
-            margin-bottom: 40px;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-        }
-
-        .feature-label span:first-child {
-            color: var(--text-tertiary);
+        .feature-card:last-child {
+            border-bottom: none;
         }
 
         .feature-content {
@@ -341,42 +336,44 @@
             align-items: center;
         }
 
-        .phone-mockup {
-            position: relative;
-            background: #000;
-            border-radius: 44px;
-            padding: 8px;
-            box-shadow:
-                0 0 0 1px rgba(255,255,255,0.1),
-                0 40px 80px rgba(0,0,0,0.5);
+        .feature-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 16px;
         }
 
-        .phone-mockup::before {
-            content: '';
-            position: absolute;
-            top: 12px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 28px;
-            background: #000;
-            border-radius: 20px;
-            z-index: 10;
+        .phone-mockup {
+            position: relative;
+            max-width: 280px;
+            width: 100%;
         }
 
         .phone-mockup img {
-            width: 260px;
+            width: 100%;
             height: auto;
-            border-radius: 36px;
+            border-radius: 24px;
             display: block;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .hand-mockup {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+        }
+
+        .feature-img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
         }
 
         .feature-text h2 {
-            font-size: clamp(28px, 3vw, 36px);
-            font-weight: 600;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 40px;
+            font-weight: 700;
             line-height: 1.2;
-            margin-bottom: 16px;
-            letter-spacing: -0.01em;
+            margin-bottom: 20px;
         }
 
         .feature-text p {
@@ -396,11 +393,11 @@
         }
 
         .section-title {
+            font-family: 'DM Sans', sans-serif;
             font-size: clamp(32px, 4vw, 48px);
-            font-weight: 600;
+            font-weight: 700;
             text-align: center;
             margin-bottom: 60px;
-            letter-spacing: -0.02em;
         }
 
         .benefits-grid {
@@ -494,10 +491,10 @@
         }
 
         .cta-text h2 {
-            font-size: clamp(28px, 3vw, 36px);
-            font-weight: 600;
+            font-family: 'DM Sans', sans-serif;
+            font-size: clamp(28px, 3vw, 40px);
+            font-weight: 700;
             margin-bottom: 12px;
-            letter-spacing: -0.01em;
         }
 
         .cta-text p {
@@ -562,10 +559,18 @@
         }
 
         /* ==================== RESPONSIVE ==================== */
-        /* Hide cards on small mobile screens */
+        /* Mobile: hide cards and reduce hero scroll */
         @media (max-width: 479px) {
             .strip-wrapper {
                 display: none;
+            }
+
+            .hero-wrapper {
+                height: 100vh;
+            }
+
+            .hero {
+                position: relative;
             }
         }
 
@@ -583,7 +588,7 @@
             }
 
             .feature-card {
-                padding: 40px 30px;
+                padding: 60px 0;
             }
 
             .feature-content {
@@ -595,8 +600,12 @@
                 order: -1;
             }
 
-            .phone-mockup img {
-                width: 220px;
+            .feature-text h2 {
+                font-size: 28px;
+            }
+
+            .phone-mockup {
+                max-width: 220px;
             }
 
             .benefits-grid {
@@ -666,7 +675,7 @@
     <div class="hero-wrapper">
         <section class="hero">
             <div class="hero-content">
-                <h1>You're more normal than you think.</h1>
+                <h1>You're more normal<br>than you think.</h1>
                 <p class="hero-tagline">Facts about everyday life.</p>
                 <a href="https://apps.apple.com/app/normal" class="app-store-badge">
                     <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
@@ -679,37 +688,25 @@
     <section class="features">
         <!-- Feature 01 -->
         <article class="feature-card">
-            <div class="feature-label">
-                <span>01</span>
-                <span>Facts</span>
-            </div>
             <div class="feature-content">
-                <div class="feature-visual">
-                    <div class="phone-mockup">
-                        <img src="MainScreen.png" alt="Normal app main screen">
-                    </div>
-                </div>
                 <div class="feature-text">
-                    <h2>Facts that hit close to home</h2>
+                    <h2>Facts that hit<br>close to home</h2>
                     <p>Swipe through research-backed statistics about work, sleep, money, relationships, and more. Every fact has a verified source — no clickbait, just truth.</p>
+                </div>
+                <div class="feature-visual">
+                    <img src="fullhand.png" alt="Hand holding phone with Normal app" class="hand-mockup">
                 </div>
             </div>
         </article>
 
         <!-- Feature 02 -->
         <article class="feature-card">
-            <div class="feature-label">
-                <span>02</span>
-                <span>Categories</span>
-            </div>
             <div class="feature-content">
                 <div class="feature-visual">
-                    <div class="phone-mockup">
-                        <img src="Categories.png" alt="Category selection">
-                    </div>
+                    <img src="test-competitor.avif" alt="Category selection" class="feature-img">
                 </div>
                 <div class="feature-text">
-                    <h2>Choose topics that matter to you</h2>
+                    <h2>Choose topics<br>that matter to you</h2>
                     <p>Pick from 12 life categories — Career, Mental Health, Relationships, Sleep, Screen Time, Money, and more. Get facts personalized to what you care about.</p>
                 </div>
             </div>
@@ -717,10 +714,6 @@
 
         <!-- Feature 03 -->
         <article class="feature-card">
-            <div class="feature-label">
-                <span>03</span>
-                <span>Themes</span>
-            </div>
             <div class="feature-content">
                 <div class="feature-visual">
                     <div class="phone-mockup">
@@ -728,7 +721,7 @@
                     </div>
                 </div>
                 <div class="feature-text">
-                    <h2>Personalize with themes, widgets, and reminders</h2>
+                    <h2>Personalize with themes,<br>widgets, and reminders</h2>
                     <p>Make Normal yours with 20+ visual backgrounds. Add widgets to your Home Screen and Lock Screen to see a new fact every time you glance at your phone.</p>
                 </div>
             </div>
@@ -817,27 +810,34 @@
         </nav>
     </footer>
 
+    <!-- Lenis smooth scroll -->
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
     <script>
+        // Initialize Lenis smooth scroll
+        const lenis = new Lenis({
+            duration: 1.2,
+            smoothWheel: true,
+        });
+
         // Parallax effect for hero card strips (like motivation.app)
         const stripLeft = document.querySelector('.strip-wrapper.left .hero-image-strip');
         const stripRight = document.querySelector('.strip-wrapper.right .hero-image-strip');
         const stripWrappers = document.querySelectorAll('.strip-wrapper');
         const heroWrapper = document.querySelector('.hero-wrapper');
+        const header = document.querySelector('header');
 
         // Speeds in percentage - right strip moves ~1.8x faster than left
-        const leftMaxOffset = 50;   // Maximum translateY percentage for left strip
-        const rightMaxOffset = 90;  // Maximum translateY percentage for right strip
+        const leftMaxOffset = 50;
+        const rightMaxOffset = 90;
 
-        function updateParallax() {
-            const scrollY = window.scrollY;
+        function updateParallax(scrollY) {
             const heroHeight = heroWrapper.offsetHeight;
             const viewportHeight = window.innerHeight;
 
-            // Calculate scroll progress (0 to 1) within hero section
             const maxScroll = heroHeight - viewportHeight;
             const progress = Math.min(Math.max(scrollY / maxScroll, 0), 1);
 
-            // Move strips up using percentage (like motivation.app)
             if (stripLeft) {
                 const offsetLeft = -progress * leftMaxOffset;
                 stripLeft.style.transform = `translate3d(0, ${offsetLeft}%, 0)`;
@@ -847,7 +847,6 @@
                 stripRight.style.transform = `translate3d(0, ${offsetRight}%, 0)`;
             }
 
-            // Fade out strips as we scroll past hero section
             stripWrappers.forEach(wrapper => {
                 if (progress > 0.85) {
                     const fadeProgress = (progress - 0.85) / 0.15;
@@ -856,22 +855,30 @@
                     wrapper.style.opacity = 1;
                 }
             });
+
+            // Header visibility
+            const heroBottom = heroWrapper.offsetHeight;
+            if (scrollY < heroBottom - 200) {
+                header.classList.remove('hidden');
+            } else {
+                header.classList.add('hidden');
+            }
         }
 
-        // Throttle scroll events for performance
-        let ticking = false;
-        window.addEventListener('scroll', () => {
-            if (!ticking) {
-                requestAnimationFrame(() => {
-                    updateParallax();
-                    ticking = false;
-                });
-                ticking = true;
-            }
+        // Use Lenis scroll event
+        lenis.on('scroll', (e) => {
+            updateParallax(e.scroll);
         });
 
+        // Animation loop
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
         // Initial call
-        updateParallax();
+        updateParallax(0);
     </script>
 </body>
 </html>
