@@ -368,6 +368,66 @@
             height: auto;
         }
 
+        .stacked-phones {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 500px;
+        }
+
+        .stacked-phones img {
+            position: absolute;
+            width: 220px;
+            height: auto;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .stacked-phones .phone-back {
+            top: 0;
+            left: 0;
+            transform: rotate(-6deg);
+            z-index: 1;
+        }
+
+        .stacked-phones .phone-front {
+            top: 40px;
+            left: 120px;
+            transform: rotate(4deg);
+            z-index: 2;
+        }
+
+        /* Triple stacked phones */
+        .stacked-phones.triple {
+            max-width: 450px;
+            height: 520px;
+        }
+
+        .stacked-phones.triple img {
+            width: 200px;
+        }
+
+        .stacked-phones.triple .phone-back {
+            top: 30px;
+            left: 0;
+            transform: rotate(-8deg);
+            z-index: 1;
+        }
+
+        .stacked-phones.triple .phone-middle {
+            top: 10px;
+            left: 100px;
+            transform: rotate(-1deg);
+            z-index: 2;
+        }
+
+        .stacked-phones.triple .phone-front {
+            top: 40px;
+            left: 200px;
+            transform: rotate(6deg);
+            z-index: 3;
+        }
+
         .feature-text h2 {
             font-family: 'DM Sans', sans-serif;
             font-size: 40px;
@@ -397,45 +457,59 @@
             font-size: clamp(32px, 4vw, 48px);
             font-weight: 700;
             text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .benefits-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
+            margin-bottom: 80px;
         }
 
         .benefit-item {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 40px;
-            transition: background 0.2s;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            padding: 60px 0;
         }
 
-        .benefit-item:hover {
-            background: var(--bg-card-hover);
+        .benefit-item:nth-child(even) {
+            direction: rtl;
         }
 
-        .benefit-icon {
-            width: 48px;
-            height: 48px;
-            margin-bottom: 24px;
-            color: var(--text);
-            opacity: 0.8;
+        .benefit-item:nth-child(even) > * {
+            direction: ltr;
         }
 
-        .benefit-item h3 {
-            font-size: 20px;
-            font-weight: 600;
-            margin-bottom: 12px;
+        .benefit-illustration {
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
-        .benefit-item p {
-            font-size: 15px;
+        .benefit-illustration img {
+            max-width: 280px;
+            height: auto;
+        }
+
+        .benefit-illustration img {
+            width: 200px;
+            height: auto;
+            opacity: 0.85;
+        }
+
+        .benefit-text h3 {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .benefit-number {
+            color: var(--text-tertiary);
+        }
+
+        .benefit-text p {
+            font-size: 17px;
             color: var(--text-secondary);
             line-height: 1.7;
+            max-width: 400px;
         }
 
         /* ==================== MARQUEE ==================== */
@@ -558,6 +632,90 @@
             color: var(--text);
         }
 
+        /* ==================== SCROLL ANIMATIONS ==================== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered animations for benefits */
+        .benefit-item.fade-in {
+            transition-delay: 0s;
+        }
+
+        .benefit-item:nth-child(2).fade-in { transition-delay: 0.1s; }
+        .benefit-item:nth-child(3).fade-in { transition-delay: 0.2s; }
+        .benefit-item:nth-child(4).fade-in { transition-delay: 0.3s; }
+        .benefit-item:nth-child(5).fade-in { transition-delay: 0.4s; }
+
+        /* ==================== HOVER EFFECTS ==================== */
+        /* Stacked phones hover */
+        .stacked-phones {
+            transition: transform 0.3s ease;
+        }
+
+        .stacked-phones img {
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .stacked-phones:hover .phone-back {
+            transform: rotate(-8deg) translateY(-8px);
+            box-shadow: 0 30px 70px rgba(0,0,0,0.2);
+        }
+
+        .stacked-phones:hover .phone-front {
+            transform: rotate(6deg) translateY(-12px);
+            box-shadow: 0 35px 80px rgba(0,0,0,0.22);
+        }
+
+        /* Hand mockup hover */
+        .hand-mockup {
+            transition: transform 0.4s ease;
+        }
+
+        .hand-mockup:hover {
+            transform: translateY(-8px) rotate(1deg);
+        }
+
+        /* Benefit illustration hover */
+        .benefit-illustration img {
+            transition: transform 0.4s ease, opacity 0.3s ease;
+        }
+
+        .benefit-illustration:hover img {
+            transform: scale(1.05) translateY(-4px);
+            opacity: 1;
+        }
+
+        /* Feature card hover */
+        .feature-card {
+            transition: background 0.3s ease;
+        }
+
+        .feature-text h2 {
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover .feature-text h2 {
+            transform: translateX(4px);
+        }
+
+        /* CTA card hover */
+        .cta-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cta-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
         /* ==================== RESPONSIVE ==================== */
         /* Mobile: hide cards and reduce hero scroll */
         @media (max-width: 479px) {
@@ -608,8 +766,47 @@
                 max-width: 220px;
             }
 
-            .benefits-grid {
+            .stacked-phones.triple {
+                max-width: 320px;
+                height: 400px;
+            }
+
+            .stacked-phones.triple img {
+                width: 150px;
+            }
+
+            .stacked-phones.triple .phone-back {
+                top: 20px;
+                left: 0;
+            }
+
+            .stacked-phones.triple .phone-middle {
+                top: 5px;
+                left: 70px;
+            }
+
+            .stacked-phones.triple .phone-front {
+                top: 30px;
+                left: 140px;
+            }
+
+            .benefit-item {
                 grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 40px 0;
+            }
+
+            .benefit-item:nth-child(even) {
+                direction: ltr;
+            }
+
+            .benefit-text h3 {
+                font-size: 24px;
+            }
+
+            .benefit-placeholder {
+                width: 160px;
+                height: 120px;
             }
 
             .cta-card {
@@ -687,7 +884,7 @@
     <!-- FEATURES -->
     <section class="features">
         <!-- Feature 01 -->
-        <article class="feature-card">
+        <article class="feature-card fade-in">
             <div class="feature-content">
                 <div class="feature-text">
                     <h2>Facts that hit<br>close to home</h2>
@@ -700,10 +897,13 @@
         </article>
 
         <!-- Feature 02 -->
-        <article class="feature-card">
+        <article class="feature-card fade-in">
             <div class="feature-content">
                 <div class="feature-visual">
-                    <img src="test-competitor.avif" alt="Category selection" class="feature-img">
+                    <div class="stacked-phones">
+                        <img src="topics.png" alt="Explore topics" class="phone-back">
+                        <img src="Categories.png" alt="Category selection" class="phone-front">
+                    </div>
                 </div>
                 <div class="feature-text">
                     <h2>Choose topics<br>that matter to you</h2>
@@ -713,16 +913,17 @@
         </article>
 
         <!-- Feature 03 -->
-        <article class="feature-card">
+        <article class="feature-card fade-in">
             <div class="feature-content">
-                <div class="feature-visual">
-                    <div class="phone-mockup">
-                        <img src="ProfileScreen.png" alt="Themes and widgets">
-                    </div>
-                </div>
                 <div class="feature-text">
                     <h2>Personalize with themes,<br>widgets, and reminders</h2>
                     <p>Make Normal yours with 20+ visual backgrounds. Add widgets to your Home Screen and Lock Screen to see a new fact every time you glance at your phone.</p>
+                </div>
+                <div class="feature-visual">
+                    <div class="stacked-phones">
+                        <img src="ProfileScreen.png" alt="Profile screen" class="phone-back">
+                        <img src="ThemesScreen.png" alt="Themes" class="phone-front">
+                    </div>
                 </div>
             </div>
         </article>
@@ -730,39 +931,44 @@
 
     <!-- BENEFITS -->
     <section class="benefits">
-        <h2 class="section-title">Why Normal?</h2>
+        <h2 class="section-title fade-in">Why Normal?</h2>
 
-        <div class="benefits-grid">
-            <div class="benefit-item">
-                <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <path d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
-                </svg>
-                <h3>Stay informed</h3>
+        <div class="benefit-item fade-in">
+            <div class="benefit-illustration">
+                <img src="svg/book.svg" alt="Stay informed">
+            </div>
+            <div class="benefit-text">
+                <h3><span class="benefit-number">01.</span> Stay informed</h3>
                 <p>Learn what research says about the things you experience every day — from screen habits to sleep patterns to workplace stress.</p>
             </div>
+        </div>
 
-            <div class="benefit-item">
-                <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <path d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/>
-                </svg>
-                <h3>Feel less alone</h3>
+        <div class="benefit-item fade-in">
+            <div class="benefit-illustration">
+                <img src="svg/notalone.svg" alt="Feel less alone">
+            </div>
+            <div class="benefit-text">
+                <h3><span class="benefit-number">02.</span> Feel less alone</h3>
                 <p>Realize that millions of people share the same struggles, habits, and feelings. You're more normal than you think.</p>
             </div>
+        </div>
 
-            <div class="benefit-item">
-                <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <path d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605"/>
-                </svg>
-                <h3>Build self-awareness</h3>
+        <div class="benefit-item fade-in">
+            <div class="benefit-illustration">
+                <img src="svg/selfestem.svg" alt="Build self-awareness">
+            </div>
+            <div class="benefit-text">
+                <h3><span class="benefit-number">03.</span> Build self-awareness</h3>
                 <p>Understand your patterns and behaviors through data. Small facts can shift big perspectives.</p>
             </div>
+        </div>
 
-            <div class="benefit-item">
-                <svg class="benefit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <path d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z"/>
-                    <path d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1.001A3.75 3.75 0 0012 18z"/>
-                </svg>
-                <h3>Build a daily habit</h3>
+        <div class="benefit-item fade-in">
+            <div class="benefit-illustration">
+                <img src="svg/fire.svg" alt="Build a daily habit">
+            </div>
+            <div class="benefit-text">
+                <h3><span class="benefit-number">04.</span> Build a daily habit</h3>
                 <p>Start a reading streak by opening the app daily. One fact a day keeps the existential crisis away.</p>
             </div>
         </div>
@@ -782,7 +988,7 @@
 
     <!-- CTA -->
     <section class="cta">
-        <div class="cta-card">
+        <div class="cta-card fade-in">
             <div class="cta-text">
                 <h2>Download Normal</h2>
                 <p>Facts and statistics about everyday life that make you feel less alone.</p>
@@ -879,6 +1085,24 @@
 
         // Initial call
         updateParallax(0);
+
+        // Scroll animations with Intersection Observer
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(el => fadeObserver.observe(el));
     </script>
 </body>
 </html>
