@@ -14,6 +14,8 @@ cd /Users/audiopizza/Desktop/profacts/landing-cards && python3 -m http.server 80
 ## Структура
 
 - `index.html` — основной файл лендинга
+- `privacy.html` — Privacy Policy (Termly)
+- `terms.html` — Terms of Use (Termly)
 - `AppIcon.png` — иконка приложения
 - `MainScreen.png`, `Categories.png`, `ProfileScreen.png`, `ThemesScreen.png` — скриншоты приложения
 - `fact1-4.JPG` — карточки с фактами для hero секции
@@ -43,8 +45,8 @@ cd /Users/audiopizza/Desktop/profacts/landing-cards && python3 -m http.server 80
 - Адаптивность (мобильная версия)
 
 ### TODO:
-- [ ] Страница `/privacy` — Privacy Policy (Termly HTML)
-- [ ] Страница `/terms` — Terms of Use (Termly HTML)
+- [x] Страница `/privacy` — Privacy Policy (Termly HTML) ✓
+- [x] Страница `/terms` — Terms of Use (Termly HTML) ✓
 - [ ] Деплой на thenormal.app
 
 ## Референсы
