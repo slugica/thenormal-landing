@@ -661,26 +661,20 @@
         }
 
         .stacked-phones img {
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            transition: box-shadow 0.3s ease;
         }
 
         .stacked-phones:hover .phone-back {
-            transform: rotate(-8deg) translateY(-8px);
             box-shadow: 0 30px 70px rgba(0,0,0,0.2);
         }
 
         .stacked-phones:hover .phone-front {
-            transform: rotate(6deg) translateY(-12px);
             box-shadow: 0 35px 80px rgba(0,0,0,0.22);
         }
 
-        /* Hand mockup hover */
+        /* Hand mockup - scroll driven, no hover transform */
         .hand-mockup {
-            transition: transform 0.4s ease;
-        }
-
-        .hand-mockup:hover {
-            transform: translateY(-8px) rotate(1deg);
+            /* transform controlled by JS */
         }
 
         /* Benefit illustration hover */
@@ -1076,9 +1070,51 @@
             updateParallax(e.scroll);
         });
 
+        // Scroll-driven animations for feature images
+        function updateScrollAnimations() {
+            const windowHeight = window.innerHeight;
+
+            // Hand mockup animation
+            const handMockup = document.querySelector('.hand-mockup');
+            if (handMockup) {
+                const rect = handMockup.getBoundingClientRect();
+                const start = windowHeight;
+                const end = -rect.height;
+                const progress = Math.min(Math.max((start - rect.top) / (start - end), 0), 1);
+
+                const translateY = 30 - (progress * 60);
+                const rotate = -3 + (progress * 6);
+                handMockup.style.transform = `translateY(${translateY}px) rotate(${rotate}deg)`;
+            }
+
+            // Stacked phones animation
+            document.querySelectorAll('.stacked-phones').forEach((container) => {
+                const rect = container.getBoundingClientRect();
+                const start = windowHeight;
+                const end = -rect.height;
+                const progress = Math.min(Math.max((start - rect.top) / (start - end), 0), 1);
+
+                const phoneBack = container.querySelector('.phone-back');
+                const phoneFront = container.querySelector('.phone-front');
+
+                if (phoneBack) {
+                    const rotate = -4 - (progress * 6);
+                    const translateY = 20 - (progress * 35);
+                    phoneBack.style.transform = `rotate(${rotate}deg) translateY(${translateY}px)`;
+                }
+
+                if (phoneFront) {
+                    const rotate = 2 + (progress * 6);
+                    const translateY = 20 - (progress * 40);
+                    phoneFront.style.transform = `rotate(${rotate}deg) translateY(${translateY}px)`;
+                }
+            });
+        }
+
         // Animation loop
         function raf(time) {
             lenis.raf(time);
+            updateScrollAnimations();
             requestAnimationFrame(raf);
         }
         requestAnimationFrame(raf);
